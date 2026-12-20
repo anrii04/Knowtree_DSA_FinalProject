@@ -2,7 +2,7 @@
 
 ## Group Members
 
-• Raymart D. Aparre
+• Raymart D. Aparre \n
 • Krismarth Biron
 • Shan Ashley C. Carillo
 • Andre Pete E. Ebetuer
