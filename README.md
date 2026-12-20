@@ -23,7 +23,10 @@
 • Marcus Alexander S. Rosales
 
 
+
 Video presentation: [Watch on Google Drive](https://drive.google.com/drive/folders/1dxZvjhjCp1pM_02-Toa98498kg6tr6Cs?usp=sharing)
+
+
 
 ## Project Description
 
@@ -113,6 +116,7 @@ python -m unittest -v test_tree
 To update the guide, log in on the website with:
 
 • Username: admin
+
 • Password: dsafinalproject
 
 
