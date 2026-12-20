@@ -1,42 +1,68 @@
-Knowtree-A-Tree-Based-Request-Navigator-for-Patients-and-Guardians-in-a-Philippine-Public-Hospital
-KnowTree: a tree-based request navigator that guides patients and guardians in a Philippine public hospital from a general need to the exact requirements, steps, and fees for their situation. English/Filipino, staff editing tools, and a terminal version. Data Structures and Algorithms final project, PUP.
+# KnowTree – Tree-Based Request Navigator
 
-a website (HTML + CSS + JavaScript), run by a small Python server
+## Group Members
+
+Raymart D. Aparre
+Krismarth Biron
+Shan Ashley C. Carillo
+Andre Pete E. Ebetuer
+Aljon C. Elis
+Krysha Loraine F. Fajura
+Samantha Shan A. Laguine
+Paul Ace O. Macalde
+Marian Andrea L. Murillo
+Marcus Alexander S. Rosales
+
+
+Video presentation: [Watch on Google Drive](https://drive.google.com/drive/folders/1dxZvjhjCp1pM_02-Toa98498kg6tr6Cs?usp=sharing)
+
+## Project Description
+
+KnowTree is a guide that helps patients and guardians of a public hospital find the requirements, steps and fees for common requests, without having to ask around or line up just to find out what to bring.
+
+The guide is organized as a tree data structure. Each section is a node that branches into more specific sections, and each request (a leaf) holds its requirements, steps and fees. Users start at the root and move down the tree until they reach the request they need. Hospital staff can log in to update the guide, and every change is recorded in an audit log.
+
+KnowTree has two front ends that share the same data:
+
+a website (HTML, CSS and JavaScript) served by a small Python server, with text available in English and Filipino
 the original terminal program (python main.py)
 
 
-## Folder layout
+## Features
 
-KnowTree/
-├── README.md
-├── run_website.bat        double-click on Windows to start the website
-├── backend/               Python
-│   ├── server.py          runs the website and its API (standard library only)
-│   ├── main.py            terminal program
-│   ├── tree.py            the tree and its functions
-│   ├── node.py            one box in the tree
-│   ├── storage.py         saves/loads data.json and users.json (with backups)
-│   ├── log.py             staff accounts and passwords
-│   ├── audit.py           change history (audit_log.jsonl)
-│   ├── language.py        English / Filipino text for the terminal program
-│   ├── patient.py         patient mode (terminal)
-│   ├── staff.py           staff mode (terminal)
-│   ├── test_tree.py       automated tests
-│   └── data.json          the guide (categories and procedures)
-└── web/                   website
-    ├── index.html         page skeleton
-    ├── css/style.css      all styles (colors are at the top in :root)
-    ├── images/            team profile photos (JPG, PNG and GIF)
-    └── js/
-        ├── strings.js     English / Filipino text for the website
-        └── app.js         screens, search, staff tools, calls to server.py
+Step-by-step navigation through the tree to a request's requirements, steps and fees
+English and Filipino website text
+Staff login for updating the guide
+Automatic backup (data.json.bak) before every save
+Audit log of who changed what, and when
+Staff passwords stored as salted hashes
+Unit tests for the tree logic
 
-## Run the website
 
-You need Python 3.9 or newer. Nothing else to install.
+## Requirements
 
-Open the KnowTree folder in VS Code.
-Open a terminal (Terminal › New Terminal) and run:
+Python 3.9 or newer
+A web browser (for the website)
+No other packages or libraries to install
+
+
+## Installation
+
+Download or clone the project and extract it if it is a .zip file (for example, KnowTree.zip).
+Open the KnowTree folder in VS Code (or any editor or terminal).
+Check that Python is installed:
+
+
+   
+   python --version
+   
+
+## Running the Software
+
+### Option A: Website
+
+Open a terminal in the KnowTree folder (in VS Code: Terminal › New Terminal).
+Run:
 
 
    
@@ -44,31 +70,36 @@ Open a terminal (Terminal › New Terminal) and run:
    python server.py
    
 
-The browser opens at **http://localhost:8000**. Stop the server with Ctrl+C.
+The browser opens at **http://localhost:8000**. If it doesn't, open that address yourself.
+Stop the server with Ctrl+C.
 
 
 On Windows you can also double-click run_website.bat.
 
-Opening web/index.html directly (double-click, or VS Code Live Server)
-shows the design but can't load the guide, because the data comes from server.py.
+**Note:** Opening `web/index.html` directly (double-click or VS Code Live Server) shows the design but cannot load the guide, because the data comes from `server.py`.
 
-## Run the terminal program
+
+### Option B: Terminal Program
 
 cd backend
 python main.py
 
-## Run the tests
+### Running the Tests
 
 cd backend
 python -m unittest -v test_tree
 
-## Staff log in
+## Staff Login
 
-Log in with admin / dsafinalproject. 
+To update the guide, log in on the website with:
 
-## Where things are saved
+Username: admin
+Password: dsafinalproject
 
-All in the backend folder, shared by the website and the terminal program:
+
+## Where Data Is Saved
+
+All data files are in the backend folder and are shared by the website and the terminal program.
 
 | File | What it holds |
 |---|---|
@@ -76,25 +107,17 @@ All in the backend folder, shared by the website and the terminal program:
 | users.json | staff accounts (passwords are stored as salted hashes) |
 | audit_log.jsonl | change history: who did what, and when |
 
-## Changing the look
+## Customizing the Website
 
 Colors and fonts: the :root block at the top of web/css/style.css.
-Website text in English and Filipino: web/js/strings.js.
-Screens: the view... functions in web/js/app.js
+Website text (English and Filipino): web/js/strings.js.
+Screens: the view... functions in web/js/app.js (viewLanding, viewRole, viewRoot, viewSection, viewLeaf, and so on).
+Team profiles and contact details: the teamProfiles list in web/js/app.js.
+Team photos: place image files in web/images/, then set the matching profile's photo value to a path relative to web/index.html, for example:
 
-  (viewLanding, viewRole, viewRoot, viewSection, viewLeaf, …).
-Team profiles and their contact details: the teamProfiles list in
-
-  web/js/app.js.
-Team photos: place image files in web/images/, then set the matching
-
-  profile's photo value to a path relative to web/index.html, for example:
 
   
   photo: "images/Raymart.jpg"
   
 
-  Keep the filename and extension exactly as they appear in the folder
-  (for example, images/Marcus.png). The profile photo is shown inside a
-  circular crop. If a profile has no photo value, the built-in SVG placeholder
-  is displayed instead.
+  Keep the filename and extension exactly as they appear in the folder (for example, images/Marcus.png). The photo is shown inside a circular crop. If a profile has no photo value, the built-in SVG placeholder is displayed instead.
